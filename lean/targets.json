@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f00096d4ba360323cf68fec9c78b42445b569d1c54854cb53e68c03231a6dba7",
-      "source": {
-        "revision": "d2f8e6eaac6a18bcfe855852bd7ca3654d9c961c",
-        "path": "README.md",
-        "sha256": "8ba713878bd40e7d08ea21a25050e9559f72238035be47891ca05a811dcc2795",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section 7, printed p. 112 (PDF p. 24), the paragraph beginning “Here is a problem which I did not state quite correctly in III” and its unnumbered display.",
-        "prior_credit": "Paul Erdős posed the question in print in 1980. Thomas F. Bloom’s index and Formal Conjectures record the modern statement. Eric Li proved average-order and density-one results, a pointwise bound with a larger leading coefficient, and a conditional pointwise bound."
-      },
       "reading": {
         "en": {
           "statement": "Let $n$ be a positive integer and let $A$ be a set of integers $a$ with $1\\le a<n$. Assume that $\\gcd(a,b)=1$ for every two distinct elements $a,b\\in A$. Is there a real constant $C$, independent of $n$ and $A$, such that for every such $n$ and $A$,\n$$\n\\sum_{a\\in A}\\frac{1}{n-a}<C+\\sum_{\\substack{p<n\\\\p\\ \\text{prime}}}\\frac{1}{p}\n$$\nholds?",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 1210 题中的两两互素整数距离倒数和",
           "value": "这一命题把两两互素集合的距离倒数和与同一截点下的素数倒数和作比较，要求一个加法常数对所有截点和所有允许的集合同时有效。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "截点为一时只有空集，两边和均为零。截点为二时可选单点一。素数截点本身排除于基准和。",
+        "correspondence": {
+          "conclusion": "存在一个实常数，使任意正截点及合格集合的距离倒数和严格小于该常数与素数倒数和之和。",
+          "correspondence": "英中题面和 Lean 同时保留量词顺序、逐对条件、上端点差值、严格小于和素数上界。分母的端点判读以原式有定义及现代题录为依据。",
+          "definitions": "递增序列在截点以下的项转成有限集合。跨度按实数内的 n−a 计算，素数基准使用同一截点以下的素数。",
+          "hypotheses": "截点为正整数，成员在闭下端、开上端的整数区间，任意两不同成员的最大公因数等于一。",
+          "reviewer": "site-review-Q9gjHZ-BgejO5jo9Q9AAX96-JMnmAvttet2D3V3gX1s",
+          "scope": "审核范围为 1980 年改订主问的完整真假命题。1977 年右侧移位素数问题另作来源说明，Li 的引文保留其实际覆盖范围。",
+          "source_statement": "以 1980 年印刷第 112 页的改订段落和无编号严格不等式为原题。印刷记号 n−uₖ 按该段已引入的序列项解释。"
+        },
+        "dependencies": "目标只用 Mathlib 的自然数互素与素性、有限集、自然数到实数的嵌入和实数算术。",
+        "domains": "正自然数截点、半开整数区间上的有限集合、自然数素性和实数求和具备一一对应。",
+        "evidence": {
+          "audit_sha256": "65fb92f5d13ef10f4d56c8236a209147435404a76fcbac4fb0f4fad5eb30d1af",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2d645fda98f669f63b459365b0e586b57eef82caf7131ce40da90ebd4ebd25d7"
+        },
+        "nonvacuity": "集合可包含合数，且截点为十时可以取四与九。有限集包含空集及所有允许的非空序列项。",
+        "preparer": "site-publication-d2f8e6eaac6a18bcfe855852bd7ca3654d9c961c",
+        "reviewer": "site-review-Q9gjHZ-BgejO5jo9Q9AAX96-JMnmAvttet2D3V3gX1s",
+        "source_sha256": "8ba713878bd40e7d08ea21a25050e9559f72238035be47891ca05a811dcc2795",
+        "target_digest": "f00096d4ba360323cf68fec9c78b42445b569d1c54854cb53e68c03231a6dba7"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 7, printed p. 112 (PDF p. 24), the paragraph beginning “Here is a problem which I did not state quite correctly in III” and its unnumbered display.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the question in print in 1980. Thomas F. Bloom’s index and Formal Conjectures record the modern statement. Eric Li proved average-order and density-one results, a pointwise bound with a larger leading coefficient, and a conditional pointwise bound.",
+        "revision": "d2f8e6eaac6a18bcfe855852bd7ca3654d9c961c",
+        "sha256": "8ba713878bd40e7d08ea21a25050e9559f72238035be47891ca05a811dcc2795"
+      },
+      "state": "ready",
+      "target_digest": "f00096d4ba360323cf68fec9c78b42445b569d1c54854cb53e68c03231a6dba7"
     }
   }
 }
