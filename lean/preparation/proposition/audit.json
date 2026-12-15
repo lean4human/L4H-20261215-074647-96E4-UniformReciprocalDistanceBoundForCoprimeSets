@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 合法，只有空集。n=0 由正性排除，若补入该情形只要求 C 为正。",
+      "clause": "en-domain",
+      "conclusion": "每个合格截点使用同一 C，并按该截点构造两边的有限实数和。",
+      "definitions": "正整数可无损用正自然数表示，有限集保留原序列项且不重复计重。",
+      "dependencies": "自然数能表示全部正整数截点，有限个区间成员足以转换为 Finset。",
+      "hypotheses": "0 < n 与正整数要求对应。区间条件仍逐元素施加在任意有限集上。",
+      "nonvacuity": "n=2 时 A={1} 合格，距离倒数和等于 1，素数基准是空和。",
+      "quantifiers": "自然数 n 全称量化且受正性限制，每个正截点再遍历所有有限的 A。",
+      "scope_and_credit": "截点和有限集合的对应来自 Erdős 的 1980 年序列描述及现代题录。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 合法，只有空集。n=0 由正性排除，若补入该情形只要求 C 为正。",
+      "clause": "zh-domain",
+      "conclusion": "每个合格截点使用同一 C，并按该截点构造两边的有限实数和。",
+      "definitions": "正整数可无损用正自然数表示，有限集保留原序列项且不重复计重。",
+      "dependencies": "自然数能表示全部正整数截点，有限个区间成员足以转换为 Finset。",
+      "hypotheses": "0 < n 与正整数要求对应。区间条件仍逐元素施加在任意有限集上。",
+      "nonvacuity": "n=2 时 A={1} 合格，距离倒数和等于 1，素数基准是空和。",
+      "quantifiers": "自然数 n 全称量化且受正性限制，每个正截点再遍历所有有限的 A。",
+      "scope_and_credit": "截点和有限集合的对应来自 Erdős 的 1980 年序列描述及现代题录。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a=1 在 n>1 时可入集，a=n−1 的倒数为 1，a=n 与 a=0 均不入集。",
+      "clause": "en-interval",
+      "conclusion": "a<n 保证转到实数后仍有 n−a>0，倒数项按通常的实数意义定义。",
+      "definitions": "1 ≤ a 且 a < n 定义整数半开区间，有序列写法与有限集写法。",
+      "dependencies": "自然数嵌入实数保持顺序，所以严格上界足以排除分母为零。",
+      "hypotheses": "两个端点要求是同一个合取。印刷序列行的 aₖ≤n 按有效倒数项取严格上界。",
+      "nonvacuity": "n=5 时可选 A={1,4}，可同时实际使用下端点和最后一个有效元素。",
+      "quantifiers": "对 A 的每个成员 a 检查两个界限，区间内部各子集仍可自由选取。",
+      "scope_and_credit": "Bloom 题录和固定 Formal Conjectures 源码均明确采用 [1,n) 的读法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a=1 在 n>1 时可入集，a=n−1 的倒数为 1，a=n 与 a=0 均不入集。",
+      "clause": "zh-interval",
+      "conclusion": "a<n 保证转到实数后仍有 n−a>0，倒数项按通常的实数意义定义。",
+      "definitions": "1 ≤ a 且 a < n 定义整数半开区间，有序列写法与有限集写法。",
+      "dependencies": "自然数嵌入实数保持顺序，所以严格上界足以排除分母为零。",
+      "hypotheses": "两个端点要求是同一个合取。印刷序列行的 aₖ≤n 按有效倒数项取严格上界。",
+      "nonvacuity": "n=5 时可选 A={1,4}，可同时实际使用下端点和最后一个有效元素。",
+      "quantifiers": "对 A 的每个成员 a 检查两个界限，区间内部各子集仍可自由选取。",
+      "scope_and_credit": "Bloom 题录和固定 Formal Conjectures 源码均明确采用 [1,n) 的读法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集和单点集自动满足逐对条件，自身配对不会要求每个成员都等于 1。",
+      "clause": "en-coprimality",
+      "conclusion": "只有满足逐对约束的集合进入距离倒数和的全称断言。",
+      "definitions": "Nat.Coprime a b 表达自然数的最大公因数等于 1，且正整数表示保持最大公因数。",
+      "dependencies": "交换两成员不影响最大公因数，因此按顺序枚举的 Lean 量词和无序成员对等价。",
+      "hypotheses": "条件涵盖所有不同成员对，既允许合数入集，也允许成员 1 入集。",
+      "nonvacuity": "n=10、A={4,9} 合格。n=16 时 {6,10,15} 整体最大公因数为 1，但成员对 6 与 10 有公因数 2。",
+      "quantifiers": "a、b 分别在同一个 A 中遍历，并在 a≠b 时逐对检查最大公因数。",
+      "scope_and_credit": "1980 年页图的 (aᵢ,aⱼ)=1 取不同下标，现代题录也明确写出 distinct。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集和单点集自动满足逐对条件，自身配对不会要求每个成员都等于 1。",
+      "clause": "zh-coprimality",
+      "conclusion": "只有满足逐对约束的集合进入距离倒数和的全称断言。",
+      "definitions": "Nat.Coprime a b 表达自然数的最大公因数等于 1，且正整数表示保持最大公因数。",
+      "dependencies": "交换两成员不影响最大公因数，因此按顺序枚举的 Lean 量词和无序成员对等价。",
+      "hypotheses": "条件涵盖所有不同成员对，既允许合数入集，也允许成员 1 入集。",
+      "nonvacuity": "n=10、A={4,9} 合格。n=16 时 {6,10,15} 整体最大公因数为 1，但成员对 6 与 10 有公因数 2。",
+      "quantifiers": "a、b 分别在同一个 A 中遍历，并在 a≠b 时逐对检查最大公因数。",
+      "scope_and_credit": "1980 年页图的 (aᵢ,aⱼ)=1 取不同下标，现代题录也明确写出 distinct。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2、A={1} 时严格比较要求 C>1，有限个额外小截点可以通过加大 C 吸收。",
+      "clause": "en-constant",
+      "conclusion": "证明给出统一常数。否证须对每个 C 找到一个合格的 n、A 使左侧至少为右侧。",
+      "definitions": "绝对常数作为实数相加。若另要求正整数常数，可取大于原常数的正整数。",
+      "dependencies": "实数加法单调，任一非严格全局界的常数加 1 即得严格全局界。",
+      "hypotheses": "n 正且 A 满足区间及两两互素条件，固定 C 的选择不以这些参数为输入。",
+      "nonvacuity": "逐个截点挑选常数总可做到，因为每个截点只有有限个候选集合。冻结稿要求跨截点一致。",
+      "quantifiers": "存在实数常数 C 写在 n、A 的全称量词之前，所有截点和集合共享同一数值。",
+      "scope_and_credit": "1980 年原段落明确使用 absolute constant，密度一界只对选定截点共享该常数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2、A={1} 时严格比较要求 C>1，有限个额外小截点可以通过加大 C 吸收。",
+      "clause": "zh-constant",
+      "conclusion": "证明给出统一常数。否证须对每个 C 找到一个合格的 n、A 使左侧至少为右侧。",
+      "definitions": "绝对常数作为实数相加。若另要求正整数常数，可取大于原常数的正整数。",
+      "dependencies": "实数加法单调，任一非严格全局界的常数加 1 即得严格全局界。",
+      "hypotheses": "n 正且 A 满足区间及两两互素条件，固定 C 的选择不以这些参数为输入。",
+      "nonvacuity": "逐个截点挑选常数总可做到，因为每个截点只有有限个候选集合。冻结稿要求跨截点一致。",
+      "quantifiers": "存在实数常数 C 写在 n、A 的全称量词之前，所有截点和集合共享同一数值。",
+      "scope_and_credit": "1980 年原段落明确使用 absolute constant，密度一界只对选定截点共享该常数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 时素数和为零，n 为素数时 p=n 被排除。中文问号是显示公式后的句读。",
+      "clause": "en-inequality",
+      "conclusion": "保持页图的严格小于和加法常数。素数倒数和系数恰为 1，分母取 n−a。",
+      "definitions": "分母在实数内先算 n−a。range n 的素数过滤给出 p<n 且 Nat.Prime p，每项权重为 1/p。",
+      "dependencies": "Finset.sum 一次计入每个元素，空集给实数零，实数除法与页图的倒数一致。",
+      "hypotheses": "左边由 a<n 排除零距离，右边由素性保证 p≥2，两个实数和都有定义。",
+      "nonvacuity": "n=3、A={1,2} 时左和为 3/2，右边素数基准为 1/2，比较确实约束 C。",
+      "quantifiers": "每个合格的 n、A 上比较一次，左边枚举全部 A，右边枚举截点以下的全部素数。",
+      "scope_and_credit": "Erdős 的 1980 年显示式确定了方向。Li 的密度一、较大系数或额外假设只提供部分结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 时素数和为零，n 为素数时 p=n 被排除。中文问号是显示公式后的句读。",
+      "clause": "zh-inequality",
+      "conclusion": "保持页图的严格小于和加法常数。素数倒数和系数恰为 1，分母取 n−a。",
+      "definitions": "分母在实数内先算 n−a。range n 的素数过滤给出 p<n 且 Nat.Prime p，每项权重为 1/p。",
+      "dependencies": "Finset.sum 一次计入每个元素，空集给实数零，实数除法与页图的倒数一致。",
+      "hypotheses": "左边由 a<n 排除零距离，右边由素性保证 p≥2，两个实数和都有定义。",
+      "nonvacuity": "n=3、A={1,2} 时左和为 3/2，右边素数基准为 1/2，比较确实约束 C。",
+      "quantifiers": "每个合格的 n、A 上比较一次，左边枚举全部 A，右边枚举截点以下的全部素数。",
+      "scope_and_credit": "Erdős 的 1980 年显示式确定了方向。Li 的密度一、较大系数或额外假设只提供部分结果。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2d645fda98f669f63b459365b0e586b57eef82caf7131ce40da90ebd4ebd25d7",
+  "repository": "lean4human/L4H-20261215-074647-96E4-UniformReciprocalDistanceBoundForCoprimeSets",
+  "reviewer_operation": "site-review-Q9gjHZ-BgejO5jo9Q9AAX96-JMnmAvttet2D3V3gX1s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1980 年原段落问一个绝对常数能否使严格比较对所有截点与两两互素序列成立。页图印作 n−uₖ，按该段引入的 aₖ 和现代题录读取。aₖ=n 会使分母为零，故两语及 Lean 都只取 a<n 的项。任意合格有限集都能递增列写，需要延续时可在截点以上追加递增素数。空集与有限小截点可通过扩大同一个常数吸收。右端准确遍历 p<n 的素数，且基准系数为一。证明目标即可回答是，证明否定等价于为每个 C 找到违反严格界的截点和集合。1977 年转述的右侧移位问题与 Li 的部分结果均未作为额外目标或假设写入命题。",
+  "source_digest": "8ba713878bd40e7d08ea21a25050e9559f72238035be47891ca05a811dcc2795",
+  "target_id": "proposition"
+}

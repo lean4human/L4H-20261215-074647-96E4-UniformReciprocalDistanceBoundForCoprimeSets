@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive integer and let $A$ be a set",
+      "id": "en-domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n → ∀ A : Finset ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $n$ 为正整数，$A$ 是由满足 $1\\le a<n$ 的整数组成的集合。",
+      "id": "zh-domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n → ∀ A : Finset ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a set of integers $a$ with $1\\le a<n$.",
+      "id": "en-interval",
+      "lean_fragment": "(∀ a ∈ A, 1 ≤ a ∧ a < n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "由满足 $1\\le a<n$ 的整数组成的集合。",
+      "id": "zh-interval",
+      "lean_fragment": "(∀ a ∈ A, 1 ≤ a ∧ a < n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that $\\gcd(a,b)=1$ for every two distinct elements $a,b\\in A$.",
+      "id": "en-coprimality",
+      "lean_fragment": "(∀ a ∈ A, ∀ b ∈ A, a ≠ b → Nat.Coprime a b) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "假设任意两个不同的元素 $a,b\\in A$ 都满足 $\\gcd(a,b)=1$。",
+      "id": "zh-coprimality",
+      "lean_fragment": "(∀ a ∈ A, ∀ b ∈ A, a ≠ b → Nat.Coprime a b) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a real constant $C$, independent of $n$ and $A$, such that for every such $n$ and $A$,",
+      "id": "en-constant",
+      "lean_fragment": "∃ C : ℝ, ∀ n : ℕ, 0 < n → ∀ A : Finset ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在与 $n$ 和 $A$ 无关的实常数 $C$，使下式对每个这样的 $n$ 和 $A$ 都成立？",
+      "id": "zh-constant",
+      "lean_fragment": "∃ C : ℝ, ∀ n : ℕ, 0 < n → ∀ A : Finset ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{a\\in A}\\frac{1}{n-a}<C+\\sum_{\\substack{p<n\\\\p\\ \\text{prime}}}\\frac{1}{p}",
+      "id": "en-inequality",
+      "lean_fragment": "Finset.sum A (fun a => (1 : ℝ) / ((n : ℝ) - (a : ℝ))) <\n    C + Finset.sum ((Finset.range n).filter Nat.Prime) (fun p => (1 : ℝ) / (p : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{a\\in A}\\frac{1}{n-a}<C+\\sum_{\\substack{p<n\\\\p\\ \\text{为素数}}}\\frac{1}{p} \\,?",
+      "id": "zh-inequality",
+      "lean_fragment": "Finset.sum A (fun a => (1 : ℝ) / ((n : ℝ) - (a : ℝ))) <\n    C + Finset.sum ((Finset.range n).filter Nat.Prime) (fun p => (1 : ℝ) / (p : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d2f8e6eaac6a18bcfe855852bd7ca3654d9c961c",
+  "reading": {
+    "en": {
+      "contribution": "This formalization preserves Erdős’s strict inequality, the distance down from the upper endpoint, and the condition on every pair of distinct members. It expresses the revised question as one proposition whose proof or disproof would settle the question.",
+      "credit": "Paul Erdős posed the revised question in his 1980 survey. Thomas F. Bloom’s index and Formal Conjectures record the modern reading. Eric Li established average-order and density-one results, a pointwise bound with a larger leading coefficient, and a conditional pointwise bound.",
+      "motivation": "How large can the sum of reciprocal distances below a cutoff be if the chosen integers share no prime factors in pairs? The prime reciprocal sum is the benchmark, and the same additive constant must work at every cutoff.",
+      "statement": "Let $n$ be a positive integer and let $A$ be a set of integers $a$ with $1\\le a<n$. Assume that $\\gcd(a,b)=1$ for every two distinct elements $a,b\\in A$. Is there a real constant $C$, independent of $n$ and $A$, such that for every such $n$ and $A$,\n$$\n\\sum_{a\\in A}\\frac{1}{n-a}<C+\\sum_{\\substack{p<n\\\\p\\ \\text{prime}}}\\frac{1}{p}\n$$\nholds?",
+      "title": "Erdős Problem 1210 on reciprocal distances for pairwise coprime sets"
+    },
+    "zh": {
+      "contribution": "本形式化保留严格不等式、从上端点向下取差的方向和不同元素两两互素的要求。改订问题由一个闭命题表达，可以通过证明该命题或证明其否定作答。",
+      "credit": "Paul Erdős 在 1980 年综述中提出改订问题。Thomas F. Bloom 的题录和 Formal Conjectures 记录现代读法。Eric Li 得到平均阶、密度一、主项系数较大的逐点界，以及有条件的逐点界。",
+      "motivation": "选取若干两两互素的正整数时，它们到同一上端点的距离倒数之和能有多大？题目以该截点以下的素数倒数和为基准，并要求一个加法常数对所有截点都有效。",
+      "statement": "设 $n$ 为正整数，$A$ 是由满足 $1\\le a<n$ 的整数组成的集合。假设任意两个不同的元素 $a,b\\in A$ 都满足 $\\gcd(a,b)=1$。是否存在与 $n$ 和 $A$ 无关的实常数 $C$，使下式对每个这样的 $n$ 和 $A$ 都成立？\n$$\n\\sum_{a\\in A}\\frac{1}{n-a}<C+\\sum_{\\substack{p<n\\\\p\\ \\text{为素数}}}\\frac{1}{p} \\,?\n$$",
+      "title": "Erdős 第 1210 题中的两两互素整数距离倒数和"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-074647-96E4-UniformReciprocalDistanceBoundForCoprimeSets",
+  "review_scope": {
+    "boundary_cases": "截点为一时只有空集，两边和均为零。截点为二时可选单点一。素数截点本身排除于基准和。",
+    "correspondence": {
+      "conclusion": "存在一个实常数，使任意正截点及合格集合的距离倒数和严格小于该常数与素数倒数和之和。",
+      "correspondence": "英中题面和 Lean 同时保留量词顺序、逐对条件、上端点差值、严格小于和素数上界。分母的端点判读以原式有定义及现代题录为依据。",
+      "definitions": "递增序列在截点以下的项转成有限集合。跨度按实数内的 n−a 计算，素数基准使用同一截点以下的素数。",
+      "hypotheses": "截点为正整数，成员在闭下端、开上端的整数区间，任意两不同成员的最大公因数等于一。",
+      "reviewer": "site-review-Q9gjHZ-BgejO5jo9Q9AAX96-JMnmAvttet2D3V3gX1s",
+      "scope": "审核范围为 1980 年改订主问的完整真假命题。1977 年右侧移位素数问题另作来源说明，Li 的引文保留其实际覆盖范围。",
+      "source_statement": "以 1980 年印刷第 112 页的改订段落和无编号严格不等式为原题。印刷记号 n−uₖ 按该段已引入的序列项解释。"
+    },
+    "dependencies": "目标只用 Mathlib 的自然数互素与素性、有限集、自然数到实数的嵌入和实数算术。",
+    "domains": "正自然数截点、半开整数区间上的有限集合、自然数素性和实数求和具备一一对应。",
+    "nonvacuity": "集合可包含合数，且截点为十时可以取四与九。有限集包含空集及所有允许的非空序列项。",
+    "preparer": "site-publication-d2f8e6eaac6a18bcfe855852bd7ca3654d9c961c",
+    "reviewer": "site-review-Q9gjHZ-BgejO5jo9Q9AAX96-JMnmAvttet2D3V3gX1s",
+    "source_sha256": "8ba713878bd40e7d08ea21a25050e9559f72238035be47891ca05a811dcc2795",
+    "target_digest": "f00096d4ba360323cf68fec9c78b42445b569d1c54854cb53e68c03231a6dba7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 7, printed p. 112 (PDF p. 24), the paragraph beginning “Here is a problem which I did not state quite correctly in III” and its unnumbered display.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question in print in 1980. Thomas F. Bloom’s index and Formal Conjectures record the modern statement. Eric Li proved average-order and density-one results, a pointwise bound with a larger leading coefficient, and a conditional pointwise bound.",
+    "revision": "d2f8e6eaac6a18bcfe855852bd7ca3654d9c961c",
+    "sha256": "8ba713878bd40e7d08ea21a25050e9559f72238035be47891ca05a811dcc2795"
+  },
+  "source_digest": "8ba713878bd40e7d08ea21a25050e9559f72238035be47891ca05a811dcc2795",
+  "sources": {
+    "README.md": {
+      "sha256": "8ba713878bd40e7d08ea21a25050e9559f72238035be47891ca05a811dcc2795"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ C : ℝ, ∀ n : ℕ, 0 < n → ∀ A : Finset ℕ,\n  (∀ a ∈ A, 1 ≤ a ∧ a < n) →\n  (∀ a ∈ A, ∀ b ∈ A, a ≠ b → Nat.Coprime a b) →\n  Finset.sum A (fun a => (1 : ℝ) / ((n : ℝ) - (a : ℝ))) <\n    C + Finset.sum ((Finset.range n).filter Nat.Prime) (fun p => (1 : ℝ) / (p : ℝ))\n)\n",
+    "state": "preparing",
+    "target_digest": "f00096d4ba360323cf68fec9c78b42445b569d1c54854cb53e68c03231a6dba7"
+  },
+  "target_id": "proposition"
+}
